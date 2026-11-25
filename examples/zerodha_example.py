@@ -22,7 +22,11 @@ from datetime import UTC, datetime, timedelta
 
 from quantrex.core.broker.zerodha.session.session import ZerodhaSession
 from quantrex.core.data.historical.zerodha_provider import ZerodhaHistoricalDataProvider
+from quantrex.core.logging import configure
 from quantrex.core.models.timeframe import Timeframe, TimeframeUnit
+
+# Configure logging for live/mock trading mode
+configure(mode="backtest")
 
 logger = logging.getLogger(__name__)
 

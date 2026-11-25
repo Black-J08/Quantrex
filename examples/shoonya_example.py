@@ -22,7 +22,11 @@ from datetime import UTC, datetime, timedelta
 
 from quantrex.core.broker.shoonya.session.session import ShoonyaSession
 from quantrex.core.data.historical.shoonya_provider import ShoonyaHistoricalDataProvider
+from quantrex.core.logging import configure
 from quantrex.core.models.timeframe import Timeframe, TimeframeUnit
+
+# Configure logging for live/mock trading mode
+configure(mode="backtest")
 
 logger = logging.getLogger(__name__)
 
